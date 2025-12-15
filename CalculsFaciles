@@ -1,0 +1,111 @@
+<! DOCTYPE html>
+<html lang="fr">
+<tête>
+<meta charset="UTF-8">
+<title>CalculsFaciles</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!- Tailwind (design moderne) -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- MathJS (calcul fiable) -->
+<script src="https://cdn.jsdelivr.net/npm/mathjs@11/lib/browser/math.js"></script>
+
+<script>
+tailwind.config = {
+ DarkMode : "classe" 
+}
+</script>
+</tête>
+
+<Body Class="BG-Sky-50 Dark :BG-Slate-900 Text-Slate-800 Dark :Text-Slate-100 Transition">
+
+<DIV class="Max-W-3XL MX-Auto P-6">
+
+ <!-- En-tête --> 
+   <div class="text-center mb-8"> 
+     <h1 class="text-4xl font-bold">🧮 CalculsFaciles</h1> 
+     <p class="opacity-70 mt-2">Les maths expliquées simplement</p> 
+
+ <bouton onclick="toggleDark () " 
+ class="mt-4 px-4 py-2 arrondi-lg bg-slate-800 texte-blanc foncé :bg-slate-200 sombre :text-slate-800"> 
+ 🌙 / ☀️ 
+ </bouton> 
+ </div> 
+
+ <!-- Input --> 
+ <DIV class="BG-White Dark :BG-Slate-800 P-6 Rounded-XL Shadow"> 
+ <input id="input" 
+ class="w-full p-4 text-xl arrondi-lg border dark :bg-slate-900" 
+ placeholder="Ex : (2+3) *4 + 6/2"> 
+ <bouton surclick="calculer () ". 
+ class="mt-4 w-full bg-blue-500 hover :bg-blue-600 text-white p-3 rounded-lg text-lg"> 
+       Calculer 
+ </bouton> 
+ </div> 
+
+ <!-- Étapes --> 
+ <div id="Steps" class="mt-8 space-y-4"></div>. 
+
+</div>
+
+<script>
+fonction toggleDark () {
+ document.documentElement.classList.toggle ("sombre") ; 
+}
+
+function calculer() {
+ const input = document.getElementById ("input").value ; 
+ const stepsDiv = document.getElementById ("étapes") ; 
+ stepsDiv.innerHTML = "; 
+
+ if (input.length > 200) { 
+ stepsDiv.innerHTML = errorCard ("Expression trop longue ❌") ; 
+ retour ; 
+ } 
+
+ Essayez { 
+ nœud const = math.parse (entrée) ; 
+
+ addStep ("Expression initiale", node.toString ()) ; 
+
+ const simplifié = math.simplify (nœud) ; 
+ if (simplifié.toString () !== node.toString ()) { 
+ addStep ("Simplification", simplifié.toString ()) ; 
+ } 
+
+ const result = math.evaluate (input) ; 
+ addFinalStep (résultat) ; 
+
+ } Catch (e) {. 
+ stepsDiv.innerHTML = errorCard ("Expression invalide ❌") ; 
+ } 
+}
+
+fonction addStep (titre, contenu) {
+ document.getElementById ("steps").innerHTML += " 
+ <DIV class="BG-White Dark :BG-Slate-800 P-5 Rounded-XL Shadow"> 
+ <h3 class="font-bold mb-2">${title}</h3> 
+ <div class="font-mono text-lg text-center bg-slate-100 dark :bg-slate-900 p-3 arrondi"> 
+ ${contenu} 
+ </div> 
+ </div>'; 
+}
+
+fonction addFinalStep (résultat) {
+ document.getElementById ("steps").innerHTML += " 
+ <div class="BG-blue-500 text-white P-6 arrondi-xl shadow text-center text-2xl font-bold"> 
+ Résultat final : ${Result} 
+ </div>'; 
+}
+
+Erreur de fonction (msg) {
+ retour. " 
+ <div class="BG-RED-100 text-red-700 P-4 Rounded-XL Text-Center"> 
+ ${msg} 
+ </div>'; 
+}
+</script>
+
+</corps>
+</html>
